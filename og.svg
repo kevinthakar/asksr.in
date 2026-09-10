@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#1c1d21"/>
+  <g transform="translate(180,115) scale(0.4)">
+    <polygon fill="rgba(255,255,255,0.06)" points="493.83 69.79 52.91 154.54 52.91 930.21 493.83 839.24 493.83 69.79"/>
+    <polygon fill="rgba(255,255,255,0.06)" points="506.17 69.79 947.09 154.54 947.09 930.21 506.17 839.24 506.17 69.79"/>
+    <polygon fill="#f0f0f0" points="457.27 111.08 95.39 295.31 95.39 456 340.29 636.85 95.39 817.07 95.39 892.87 457.15 719.53 457.15 561.53 207.43 370.96 457.27 187.57 457.27 111.08"/>
+    <polygon fill="#f0f0f0" points="542.88 111.08 904.75 295.31 904.75 456 659.86 636.85 904.75 817.07 904.75 892.87 543 719.53 543 561.53 792.71 370.96 542.88 187.57 542.88 111.08"/>
+  </g>
+  <text x="620" y="300" fill="#f0f0f0" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="400">SR Silver</text>
+  <text x="620" y="360" fill="#7a7c82" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="4">asksr.in</text>
+</svg>
