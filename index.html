@@ -68,22 +68,17 @@
       gap: 0.75rem;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
+    .nav-contact {
       font-size: 0.72rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--silver-mid);
       text-decoration: none;
       transition: color 0.3s;
+      flex-shrink: 0;
     }
 
-    .nav-links a:hover { color: var(--silver-bright); }
+    .nav-contact:hover { color: var(--silver-bright); }
 
     /* SECTIONS */
     section { padding: 8rem 4rem; }
@@ -99,14 +94,6 @@
       padding: 0 4rem;
       position: relative;
       overflow: hidden;
-    }
-
-    .hero-eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--silver-dim);
-      margin-bottom: 2rem;
     }
 
     .hero-title {
@@ -129,25 +116,7 @@
       color: var(--text-dim);
       max-width: 420px;
       line-height: 1.8;
-      margin-bottom: 3.5rem;
-    }
-
-    .hero-cta {
-      display: inline-block;
-      padding: 0.85rem 2.5rem;
-      border: 1px solid var(--silver-dim);
-      color: var(--silver-mid);
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: all 0.35s;
-    }
-
-    .hero-cta:hover {
-      border-color: var(--silver-bright);
-      color: var(--silver-bright);
-      background: rgba(255,255,255,0.03);
+      margin-bottom: 0;
     }
 
     /* decorative line */
@@ -229,12 +198,25 @@
 
     .legacy-inner {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.25fr;
       gap: 6rem;
       align-items: start;
     }
 
     .legacy-left { }
+
+    .legacy-photo {
+      margin: 0;
+    }
+
+    .legacy-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 28rem;
+      object-fit: cover;
+      object-position: center 20%;
+    }
 
     .legacy-quote {
       font-family: var(--serif);
@@ -253,7 +235,8 @@
     }
 
     .legacy-timeline {
-      margin-top: 3rem;
+      grid-column: 1 / -1;
+      margin-top: 1rem;
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
@@ -329,34 +312,7 @@
       font-size: 0.9rem;
       color: var(--text-dim);
       line-height: 1.8;
-      margin-bottom: 2.5rem;
-    }
-
-    .contact-detail {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .contact-row {
-      display: flex;
-      gap: 1rem;
-      align-items: baseline;
-      border-bottom: 1px solid var(--silver-line);
-      padding-bottom: 1rem;
-    }
-
-    .contact-key {
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--silver-dim);
-      min-width: 80px;
-    }
-
-    .contact-val {
-      font-size: 0.9rem;
-      color: var(--silver-mid);
+      margin-bottom: 0;
     }
 
     /* FORM */
@@ -431,16 +387,8 @@
       padding: 3rem 4rem;
       border-top: 1px solid var(--silver-line);
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-    }
-
-    .footer-logo {
-      font-family: var(--serif);
-      font-size: 1rem;
-      letter-spacing: 0.25em;
-      color: var(--silver-dim);
-      text-transform: uppercase;
     }
 
     .footer-copy {
@@ -452,7 +400,7 @@
     /* MOBILE */
     @media (max-width: 768px) {
       nav { padding: 1.2rem 1.5rem; }
-      .nav-links { display: none; }
+      .nav-contact { padding: 0.5rem 0 0.5rem 0.75rem; }
       section { padding: 5rem 1.5rem; }
       #hero { padding: 0 1.5rem; }
       .what-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -472,20 +420,13 @@
         <polygon fill="currentColor" points="457.27 111.08 95.39 295.31 95.39 456 340.29 636.85 95.39 817.07 95.39 892.87 457.15 719.53 457.15 561.53 207.43 370.96 457.27 187.57 457.27 111.08"/>
         <polygon fill="currentColor" points="542.88 111.08 904.75 295.31 904.75 456 659.86 636.85 904.75 817.07 904.75 892.87 543 719.53 543 561.53 792.71 370.96 542.88 187.57 542.88 111.08"/>
       </svg>SR Silver</a>
-    <ul class="nav-links">
-      <li><a href="#what">What We Do</a></li>
-      <li><a href="#legacy">Legacy</a></li>
-      <li><a href="#scene">Today</a></li>
-      <li><a href="#contact">Connect</a></li>
-    </ul>
+    <a class="nav-contact" href="#contact">Contact</a>
   </nav>
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-eyebrow">Kolkata &nbsp;·&nbsp; Est. 1989</div>
-    <h1 class="hero-title">Silver,<br /><em>handled with</em><br />intent.</h1>
-    <p class="hero-sub">SR Silver is a Kolkata-based silver trading house. We work with the people and businesses that take this metal seriously.</p>
-    <a class="hero-cta" href="#contact">Get in touch</a>
+    <h1 class="hero-title">Silver,<br /><em>as promised.</em></h1>
+    <p class="hero-sub">SR Silver is a Kolkata-based trading house. We work with people and businesses that take this metal seriously.</p>
     <div class="hero-line"></div>
   </section>
 
@@ -493,22 +434,21 @@
   <section id="what">
     <div class="container">
       <p class="section-eyebrow">What we do</p>
-      <h2 class="section-title">Trading. Custom.<br />Built for the trade.</h2>
       <div class="what-grid">
         <div class="what-item">
           <div class="what-num">01</div>
           <div class="what-label">Distribution</div>
-          <p class="what-desc">Silver products across grades and forms, supplied to jewellers, manufacturers, and dealers across the region.</p>
+          <p class="what-desc">Silver products across grades and forms, supplied to jewellers and dealers across the region.</p>
         </div>
         <div class="what-item">
           <div class="what-num">02</div>
-          <div class="what-label">Custom Orders</div>
-          <p class="what-desc">Bespoke silverware and jewellery — designed to spec, crafted to last. From concept to finished product.</p>
+          <div class="what-label">CB Chains Ltd.</div>
+          <p class="what-desc">Authorised dealer, Kolkata, West Bengal.</p>
         </div>
         <div class="what-item">
           <div class="what-num">03</div>
-          <div class="what-label">B2B</div>
-          <p class="what-desc">Long-term relationships with businesses who need a reliable partner, not just a vendor. We know the trade.</p>
+          <div class="what-label">Orders</div>
+          <p class="what-desc">Our counter, or to your door.</p>
         </div>
       </div>
     </div>
@@ -520,11 +460,14 @@
       <div class="legacy-inner">
         <div class="legacy-left">
           <p class="section-eyebrow">Legacy</p>
-          <p class="legacy-quote">"Since 1976, one family. One trade."</p>
+          <p class="legacy-quote">Since 1976, one man. One trade.</p>
           <p class="legacy-body">
-            What started as a single trader's conviction in the lanes of Kolkata became decades of trust, built transaction by transaction. SR Silver is not a corporation. It is a family that chose silver and has never looked back.
+            What started as a single trader's conviction in the lanes of Howrah has turned into decades of trust, built transaction by transaction. He did it himself, and has never looked back.
           </p>
         </div>
+        <figure class="legacy-photo">
+          <img src="images/founder.jpeg" alt="Founder, SR Silver" />
+        </figure>
         <div class="legacy-timeline">
           <div class="tl-item">
             <span class="tl-year">1976</span>
@@ -552,13 +495,12 @@
     <div class="container">
       <p class="section-eyebrow">Scene today</p>
       <p class="scene-body">
-        Things are moving. Custom orders. New partnerships. Technology built in-house. SR Silver in 2026 looks different — and we are just getting started.
+        The trade is not what it used to be. We change with it. What has been built still has to hold. SR Silver in 2026 looks different — and we’re just getting started.
       </p>
       <div class="scene-tags">
         <span class="tag">Custom Silverware</span>
-        <span class="tag">CAD & Casting</span>
-        <span class="tag">925 Products</span>
-        <span class="tag">B2B Partnerships</span>
+        <span class="tag">925 Sterling Silver</span>
+        <span class="tag">D2C</span>
         <span class="tag">Proprietary Tech</span>
       </div>
     </div>
@@ -570,18 +512,8 @@
       <div class="contact-inner">
         <div class="contact-left">
           <p class="section-eyebrow">Connect</p>
-          <h2 class="section-title">Let's talk<br />silver.</h2>
-          <p class="contact-note">Trade enquiries, custom orders, partnerships — if it involves silver and you're serious, we want to hear from you.</p>
-          <div class="contact-detail">
-            <div class="contact-row">
-              <span class="contact-key">City</span>
-              <span class="contact-val">Kolkata, India</span>
-            </div>
-            <div class="contact-row">
-              <span class="contact-key">Trade</span>
-              <span class="contact-val">Silver Distribution & Custom</span>
-            </div>
-          </div>
+          <h2 class="section-title">Let's talk silver.<br />And more.</h2>
+          <p class="contact-note">Trade enquiries, custom orders, operations.<br />All you have to do is ask.</p>
         </div>
         <form class="contact-form" onsubmit="handleSubmit(event)">
           <div class="form-group">
@@ -605,8 +537,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <span class="footer-logo">SR Silver</span>
-    <span class="footer-copy">© 2026 SR Silver. Kolkata.</span>
+    <span class="footer-copy">2026, SR Silver, Kolkata.</span>
   </footer>
 
   <script>
