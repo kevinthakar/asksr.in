@@ -330,6 +330,19 @@
       margin-bottom: 0;
     }
 
+    .contact-ask-link {
+      color: var(--silver-mid);
+      text-decoration: underline;
+      text-decoration-color: rgba(181, 182, 186, 0.4);
+      text-underline-offset: 0.22em;
+      transition: color 0.25s ease, text-decoration-color 0.25s ease;
+    }
+
+    .contact-ask-link:hover {
+      color: var(--silver-bright);
+      text-decoration-color: var(--silver-bright);
+    }
+
     /* FORM */
     .contact-form {
       display: flex;
@@ -528,7 +541,7 @@
         <div class="contact-left">
           <p class="section-eyebrow">Connect</p>
           <h2 class="section-title">Let's talk silver.<br />And more.</h2>
-          <p class="contact-note">Trade enquiries, custom orders, operations.<br />All you have to do is ask.</p>
+          <p class="contact-note">Trade enquiries, custom orders, operations.<br />All you have to do is <a class="contact-ask-link" id="ask-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Ask on WhatsApp">ask</a>.</p>
         </div>
         <form class="contact-form" onsubmit="handleSubmit(event)">
           <div class="form-group">
@@ -557,6 +570,12 @@
   </footer>
 
   <script>
+    /** WhatsApp bot — digits only (country code + number, no + or spaces). */
+    const ASKSR_WHATSAPP = {
+      digits: '916290812680',
+      prefill: 'Namaste, aaj bhaav kya hai?',
+    };
+
     const ASKSR_FORM = {
       action: 'https://docs.google.com/forms/d/e/1FAIpQLSeTQqJrja_9FHc5CZP2RiTJD1LYSOJa599n1zNixPece1kC5Q/formResponse',
       fbzx: '-2854331976576421924',
@@ -566,6 +585,15 @@
         message: 'entry.423881773',
       },
     };
+
+    (function initWhatsAppAskLink() {
+      const link = document.getElementById('ask-whatsapp');
+      if (!link || !ASKSR_WHATSAPP.digits) return;
+      const params = ASKSR_WHATSAPP.prefill
+        ? `?text=${encodeURIComponent(ASKSR_WHATSAPP.prefill)}`
+        : '';
+      link.href = `https://wa.me/${ASKSR_WHATSAPP.digits}${params}`;
+    })();
 
     async function handleSubmit(e) {
       e.preventDefault();
